@@ -44,6 +44,19 @@ class Car:
         print("Filling your tank... Your tank is now full!")
 
 
+class Battery():
+    """A simple attempt to model a battery for an electric car."""
+
+    def __init__(self, battery_size=40):
+        """Initialize the battery's attributes."""
+        self.battery_size = battery_size
+
+
+    def describe_battery(self):
+        """Print a statement describing the battery size."""
+        print(f"This car has a {self.battery_size}-kWh battery.")
+
+
 class ElectricCar(Car):
     """Represent aspects of a car, specific to electric vehicles."""
 
@@ -51,12 +64,7 @@ class ElectricCar(Car):
         """Initialize attributes of the parent class.
         Then initiate atttributes specific to Electric Cars."""
         super().__init__(make, model, year)
-        self.battery_size = 40
-
-
-    def describe_battery(self):
-        """Print a statement describing the battery size."""
-        print(f"This car has a {self.battery_size}-kWh battery.")
+        self.battery = Battery()
 
 
     def fill_gas_tank(self):
@@ -72,6 +80,6 @@ print()
 
 my_leaf = ElectricCar('nissan', 'leaf', 2024)
 print(my_leaf.get_descriptive_name())
-my_leaf.describe_battery()
+my_leaf.battery.describe_battery()
 my_leaf.fill_gas_tank()
 
